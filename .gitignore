@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+.wrangler/
+npm.log
+npm.log
+npm.log

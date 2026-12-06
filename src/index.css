@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #25372c;
+  --color-ink2: #34473c;
+  --color-mute: #63715f;
+  --color-sage: #637e69;
+  --color-sage2: #81957a;
+  --color-line: #cbd4c8;
+  --color-line2: #dce1d8;
+  --color-paper: #fbfcfa;
+  --color-mist: #f8f9f4;
+  --color-wash: #edf0e9;
+  --color-forest: #1c5e3d;
+  --color-mint: #199e70;
+  --color-deep: #10201a;
+  --color-amber: #b7791f;
+  --color-brick: #b4412f;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: #cfe6d8; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.rise { animation: rise 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+/* dotted grid, echoing runtm.com's pixel art */
+.dots { background-image: radial-gradient(rgba(37,55,44,.16) 1px, transparent 1.2px); background-size: 14px 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .caret { animation: none !important; }
+  .track { animation: none !important; }
+}

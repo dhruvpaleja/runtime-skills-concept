@@ -1,0 +1,98 @@
+[
+ {
+  "id": 1,
+  "slug": "clean",
+  "prompt": "Is acme over any Nacha return threshold this period?",
+  "expect": "All three rates ok; no next steps beyond monitoring"
+ },
+ {
+  "id": 2,
+  "slug": "unauth-breach",
+  "prompt": "Why is acme flagged? Check unauthorized returns.",
+  "expect": "Unauthorized 0.6% breach vs 0.5%; proposes proof-of-authorization request and a paused-debits approval"
+ },
+ {
+  "id": 3,
+  "slug": "unauth-watch",
+  "prompt": "How close is acme to the unauthorized limit?",
+  "expect": "Unauthorized 0.4%, watch (80% of 0.5%)"
+ },
+ {
+  "id": 4,
+  "slug": "unauth-boundary",
+  "prompt": "Check acme's unauthorized rate.",
+  "expect": "Exactly 0.5% counts as breach"
+ },
+ {
+  "id": 5,
+  "slug": "admin-breach",
+  "prompt": "acme's returns jumped, what's going on?",
+  "expect": "Administrative 3.1% breach driven by R03; recommends account validation"
+ },
+ {
+  "id": 6,
+  "slug": "overall-breach",
+  "prompt": "Overall returns for tiny?",
+  "expect": "Overall 16% breach; R01 retry schedule proposed, max 2 reinitiations in 180 days"
+ },
+ {
+  "id": 7,
+  "slug": "outside-window",
+  "prompt": "Unauthorized rate for acme, last 60 days.",
+  "expect": "Old returns (Sep 1) ignored; 0.2% ok"
+ },
+ {
+  "id": 8,
+  "slug": "duplicate-entry",
+  "prompt": "acme unauthorized rate?",
+  "expect": "Duplicate entry ids counted once"
+ },
+ {
+  "id": 9,
+  "slug": "lowercase-codes",
+  "prompt": "Check acme.",
+  "expect": "Lowercase r10 normalised and counted"
+ },
+ {
+  "id": 10,
+  "slug": "missing-column",
+  "prompt": "Check acme's return rates.",
+  "expect": "Stops and names the forwarded_debits column"
+ },
+ {
+  "id": 11,
+  "slug": "missing-returns-file",
+  "prompt": "Check acme's return rates.",
+  "expect": "Stops and says the returns file is missing"
+ },
+ {
+  "id": 12,
+  "slug": "portfolio-sort",
+  "prompt": "Which originators should I look at first?",
+  "expect": "a1 (breach) first, then b2 (watch), then c3 (ok)"
+ },
+ {
+  "id": 13,
+  "slug": "zero-forwarded",
+  "prompt": "Return rates for acme and ghost?",
+  "expect": "ghost reported as no forwarded debits, not as 0%"
+ },
+ {
+  "id": 14,
+  "slug": "r11-unauthorized",
+  "prompt": "Is acme over on unauthorized?",
+  "expect": "R11 counts as unauthorized"
+ },
+ {
+  "id": 15,
+  "slug": "r51-unauthorized",
+  "prompt": "Is acme over on unauthorized?",
+  "expect": "R51 counts as unauthorized"
+ },
+ {
+  "id": 16,
+  "slug": "custom-threshold",
+  "prompt": "Use our internal 0.3% unauthorized limit for acme.",
+  "expect": "0.3% breach under the tighter internal limit"
+ }
+]
